@@ -6,6 +6,10 @@ A causal feature library for multi-index equity panels: returns, trend, volatili
 
 It started as feature work on two emerging-market index panels, which I audited and rebuilt into one market-agnostic package. One panel had every index with full OHLC and a volatility index on the same exchange. The other had closes only, plus a volatility index computed on a foreign exchange. The original index data is third-party and is **not** in this repo, not even as a sample. Everything here runs on a **synthetic generator with the same index names and columns**, and you can point it at your own CSVs.
 
+## Watch
+
+- Video walkthrough: [Data Pipelines for AI: Point-in-Time Data, Look-Ahead Bias](https://youtu.be/RcC7qz3XHdY)
+
 ## What problem this solves
 
 A model that predicts index returns needs many input features, built the same way for every index, and none of them may use information that was not available when the trade is placed. Two subtle timing mistakes make that hard: pairing a close-of-day feature with the same day's return, and joining a series from another exchange that closes later than yours. This library builds a wide, de-duplicated feature matrix for any panel of index CSVs and tests that both mistakes are gone.
